@@ -8,9 +8,10 @@ Feature highlights:
 - Very convenient
 - SSH to servers on your own terms
 
-Why: modern OS have removed or disabled weak SSH algorithms. This image lets you safely run a legacy client in an isolated container for maintenance of end-of-life devices.
+Why:
 
-OpenSSH turned into nagware - since version 10.1 it [annoys us](https://www.openssh.org/pq.html) telling us what the "idea" solution is (as if we didn't know 5 years ago), so you need to add this to silence that warning and prevent it from taking up space in your console (or consuming tokens).
+- modern OS have removed or disabled weak SSH algorithms. This image lets you safely run a legacy client in an isolated container for maintenance of end-of-life devices.
+- OpenSSH has turned into nagware - since version 10.1 it [annoys us](https://www.openssh.org/pq.html) with reminders what the "ideal" solution is (as if we didn't know that years ago) every time we use it, so you need to add this to silence that warning and prevent it from taking up space in your console (or consuming tokens for nothing).
 
 ```sh
 Match host weakass.weaklink.com
