@@ -10,6 +10,15 @@ Feature highlights:
 
 Why: modern OS have removed or disabled weak SSH algorithms. This image lets you safely run a legacy client in an isolated container for maintenance of end-of-life devices.
 
+OpenSSH turned into nagware - since version 10.1 it [annoys us](https://www.openssh.org/pq.html) telling us what the "idea" solution is (as if we didn't know 5 years ago), so you need to add this to silence that warning and prevent it from taking up space in your console (or consuming tokens).
+
+```sh
+Match host weakass.weaklink.com
+    WarnWeakCrypto no-pq-kex
+```
+
+Weak Link SSH solves these inconveniences and annoyances.
+
 ## What this image provides
 
 - Ubuntu 16.04 base with `openssh-client` installed
@@ -34,7 +43,6 @@ docker build -t weak-link-ssh:latest .
 ## Run examples
 
 These assume self-built container image. If you've downloaded from registry, tag the container or modify image name when using these examples.
-
 
 1) Generate a legacy-compatible SSH key (inside the container):
 
